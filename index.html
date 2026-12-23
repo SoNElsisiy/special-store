@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ᏕᎮᏋᏣᎥᏗᏞ — متجر إلكتروني بطابع هادئ ودافئ يعرض عطور طبيعية، ديكور سيراميك، وإكسسوارات مختارة بعناية." />
+  <title>ᏕᎮᏋᏣᎥᏗᏞ | متجر إلكتروني بطابع هادئ ودافئ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement" data-i18n="announcement" data-i18n-html="true">
+    شحن مجاني لجميع المحافظات للطلبات فوق <strong>2,000 ج.م</strong> · استخدم كود <strong>SPECIAL10</strong> لخصم 10%
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="ᏕᎮᏋᏣᎥᏗᏞ">ᏕᎮᏋᏣᎥᏗᏞ</a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#shop" data-i18n="navShop">المتجر</a></li>
+          <li><a href="#shop" onclick="document.querySelector('[data-cat=sets]').click()" data-i18n="navSets">المجموعات</a></li>
+          <li><a href="#story" data-i18n="navStory">قصتنا</a></li>
+          <li><a href="#contact" data-i18n="navContact">تواصل معنا</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-btn" id="lang-toggle" type="button" data-i18n="langSwitch">EN</button>
+        <button class="icon-btn" id="search-toggle" type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" id="wish-open-btn" type="button" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="badge-count hidden" id="wish-count">0</span>
+        </button>
+        <button class="icon-btn" id="cart-open-btn" type="button" aria-label="Shopping Bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="badge-count hidden" id="cart-count">0</span>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="search-bar" id="search-bar">
+    <div class="container search-bar-inner">
+      <input type="search" id="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن منتج، عطر، ديكور..." />
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <img src="assets/hero.jpg" alt="ᏕᎮᏋᏣᎥᏗᏞ collection" class="hero-img" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-eyebrow" data-i18n="heroEyebrow">مجموعة 2026 المختارة بعناية</p>
+          <h1 class="hero-title" data-i18n="heroTitle">تفاصيل هادئة تصنع لحظاتك الخاصة</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">قطع مختارة بعناية من العطور الطبيعية، الديكور الخزفي، والإكسسوارات اليومية بخامات دافئة وتصميم خالد.</p>
+          <div class="hero-actions">
+            <a href="#shop" class="btn btn-light" data-i18n="heroCtaPrimary">اكتشف المجموعة</a>
+            <a href="#story" class="btn btn-ghost-light" data-i18n="heroCtaSecondary">قصتنا</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="values-strip" aria-label="Store Benefits">
+      <div class="container values-grid">
+        <div class="value-item">
+          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L4 7v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V7l-8-5z"/></svg></span>
+          <div><h3 data-i18n="val1Title">خامات طبيعية مختارة</h3><p data-i18n="val1Desc">نركز على الجودة والملمس الدافئ المستدام.</p></div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></span>
+          <div><h3 data-i18n="val2Title">شحن سريع في مصر</h3><p data-i18n="val2Desc">توصيل آمن خلال 2 إلى 4 أيام عمل.</p></div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18"/></svg></span>
+          <div><h3 data-i18n="val3Title">تغليف جاهز للإهداء</h3><p data-i18n="val3Desc">كل طلب يصلك بعناية وبطاقة أنيقة.</p></div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+          <div><h3 data-i18n="val4Title">استبدال خلال 14 يوماً</h3><p data-i18n="val4Desc">تسوق براحة تامة وسياسة مرنة.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shop">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="shopEyebrow">تسوق حسب القسم</p>
+            <h2 class="section-title" data-i18n="shopTitle">المختارات المميزة</h2>
+            <p class="section-subtitle" data-i18n="shopSubtitle">قطع بسيطة وراقية مصممة لتمنح مساحتك ويومك لمسة دافئة لا تُنسى.</p>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" role="tablist">
+            <button class="tab-btn active" data-cat="all" data-i18n="catAll">الكل</button>
+            <button class="tab-btn" data-cat="fragrance" data-i18n="catFragrance">عطور وشموع</button>
+            <button class="tab-btn" data-cat="home" data-i18n="catHome">ديكور ومنزل</button>
+            <button class="tab-btn" data-cat="accessories" data-i18n="catAccessories">إكسسوارات</button>
+            <button class="tab-btn" data-cat="sets" data-i18n="catSets">مجموعات الهدايا</button>
+          </div>
+          <div class="toolbar-right">
+            <span class="results-count" id="results-count"></span>
+            <select class="sort-select" id="sort-select" aria-label="Sort products">
+              <option value="featured" data-i18n="sortFeatured">الأكثر تميزاً</option>
+              <option value="low" data-i18n="sortLow">السعر: من الأقل للأعلى</option>
+              <option value="high" data-i18n="sortHigh">السعر: من الأعلى للأقل</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-image">
+          <img src="assets/linen.jpg" alt="Natural textures at ᏕᎮᏋᏣᎥᏗᏞ" loading="lazy" />
+        </div>
+        <div class="story-copy">
+          <p class="section-eyebrow" data-i18n="storyEyebrow">فلسفة ᏕᎮᏋᏣᎥᏗᏞ</p>
+          <h2 class="section-title" data-i18n="storyTitle">نؤمن أن الفخامة الحقيقية تكمن في البساطة والدفء</h2>
+          <p data-i18n="storyP1">بدأت فكرة ᏕᎮᏋᏣᎥᏗᏞ من شغف بالتفاصيل الصغيرة التي تجعل البيت أجمل والروتين اليومي أكثر هدوءاً. نختار كل قطعة بعناية لتجمع بين الخامة الصادقة والشكل الخالد البعيد عن المبالغة.</p>
+          <p data-i18n="storyP2">سواء كنت تبحث عن عطر يعبر عنك، أو قطعة ديكور دافئة لمنزلك، أو هدية تُحفظ طويلاً — كل منتج لدينا صُنع ليرافقك بجمال هادئ.</p>
+          <div class="story-metrics">
+            <div class="metric"><strong data-i18n="stat1Val">+1200</strong><span data-i18n="stat1Lbl">عميل سعيد</span></div>
+            <div class="metric"><strong data-i18n="stat2Val">100%</strong><span data-i18n="stat2Lbl">خامات مختارة</span></div>
+            <div class="metric"><strong data-i18n="stat3Val">2-4</strong><span data-i18n="stat3Lbl">أيام توصيل</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="newsletter-box">
+          <p class="section-eyebrow" data-i18n="newsEyebrow">انضم إلينا</p>
+          <h2 class="section-title" data-i18n="newsTitle">كن أول من يعرف عن الإصدارات الجديدة</h2>
+          <p class="section-subtitle" style="margin-inline:auto" data-i18n="newsSubtitle">نرسل رسائل هادئة فقط عند إطلاق مجموعات جديدة أو عروض موسمية.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" required data-i18n-placeholder="newsPlaceholder" placeholder="بريدك الإلكتروني" />
+            <button type="submit" class="btn btn-primary" data-i18n="newsBtn">اشترك الآن</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="footer-brand">ᏕᎮᏋᏣᎥᏗᏞ</span>
+          <p class="footer-about" data-i18n="footerAbout">متجر إلكتروني متخصص في القطع الهادئة والخامات الطبيعية الدافئة — من العطور والديكور إلى الهدايا المميزة.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerLinksTitle">روابط سريعة</h4>
+          <ul>
+            <li><a href="#shop" data-i18n="navShop">المتجر</a></li>
+            <li><a href="#story" data-i18n="navStory">قصتنا</a></li>
+            <li><a href="#shop" onclick="document.querySelector('[data-cat=sets]').click()" data-i18n="navSets">المجموعات</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerSupportTitle">خدمة العملاء</h4>
+          <ul>
+            <li data-i18n="footerShipping">الشحن والتوصيل</li>
+            <li data-i18n="footerReturns">سياسة الاستبدال</li>
+            <li data-i18n="footerFaq">الأسئلة الشائعة</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerContactTitle">التواصل</h4>
+          <ul>
+            <li>hello@special-store.com</li>
+            <li data-i18n="footerCity">القاهرة، مصر</li>
+            <li data-i18n="footerHours">يومياً 10 ص – 10 م</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footerRights">© 2026 ᏕᎮᏋᏣᎥᏗᏞ — جميع الحقوق محفوظة</span>
+        <span>SPECIAL10 · Warm &amp; Minimal Edition</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h2 data-i18n="cartTitle">سلة التسوق</h2>
+      <button class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="shipping-progress" id="shipping-progress"></div>
+    <div class="drawer-body" id="cart-body"></div>
+    <div class="drawer-footer" id="cart-footer">
+      <div class="promo-row">
+        <input type="text" id="promo-input" data-i18n-placeholder="promoPlaceholder" placeholder="كود الخصم (SPECIAL10)" />
+        <button type="button" id="promo-apply-btn" data-i18n="promoApply">تطبيق</button>
+      </div>
+      <div class="summary-line"><span data-i18n="subtotal">المجموع الفرعي</span><span id="cart-subtotal">0</span></div>
+      <div class="summary-line discount" id="cart-discount-row" style="display:none"><span data-i18n="discount">الخصم (10%)</span><span id="cart-discount">0</span></div>
+      <div class="summary-line"><span data-i18n="shipping">الشحن</span><span id="cart-shipping">0</span></div>
+      <div class="summary-line total"><span data-i18n="total">الإجمالي</span><span id="cart-total">0</span></div>
+      <button class="btn btn-primary btn-block" id="checkout-btn" data-i18n="checkoutBtn">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer" id="wish-drawer" aria-label="Wishlist">
+    <div class="drawer-header">
+      <h2 data-i18n="wishTitle">المفضلة</h2>
+      <button class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="wish-body"></div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="qv-modal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <div id="qv-content"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true">
+    <div class="modal-panel narrow">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <div id="checkout-form-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-inline-end:36px">
+          <h2 style="font-size:1.25rem;font-weight:600" data-i18n="checkoutTitle">بيانات إتمام الطلب</h2>
+          <strong id="checkout-total-pill" style="color:var(--accent)"></strong>
+        </div>
+        <form id="checkout-form">
+          <div class="form-grid">
+            <div class="field full"><label data-i18n="fieldName">الاسم الكامل</label><input type="text" id="checkout-name" required /></div>
+            <div class="field"><label data-i18n="fieldPhone">رقم الموبايل</label><input type="tel" id="checkout-phone" required placeholder="01xxxxxxxxx" /></div>
+            <div class="field"><label data-i18n="fieldCity">المحافظة</label><select id="checkout-city"></select></div>
+            <div class="field full"><label data-i18n="fieldAddress">العنوان بالتفصيل</label><textarea id="checkout-address" rows="2" required></textarea></div>
+            <div class="field full">
+              <label data-i18n="fieldPayment">طريقة الدفع</label>
+              <select id="checkout-payment">
+                <option value="cod" data-i18n="payCod">الدفع عند الاستلام</option>
+                <option value="card" data-i18n="payCard">بطاقة بنكية / محفظة إلكترونية</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:20px" data-i18n="placeOrder">تأكيد الطلب الآن</button>
+        </form>
+      </div>
+      <div id="checkout-success" class="order-success" style="display:none">
+        <div class="success-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h2 style="font-size:1.35rem;margin-bottom:8px" data-i18n="orderConfirmedTitle">تم استلام طلبك بنجاح!</h2>
+        <p style="color:var(--ink-muted);font-size:0.92rem" data-i18n="orderConfirmedMsg">سيتواصل معك فريقنا خلال وقت قصير لتأكيد تفاصيل الشحن.</p>
+        <div class="order-id" id="order-id-badge">#SP-0000</div>
+        <div style="margin-top:22px;display:flex;flex-direction:column;gap:10px">
+          <button type="button" class="btn btn-accent btn-block" id="copy-order-btn" data-i18n="copyOrderBtn">نسخ ملخص الطلب للواتساب</button>
+          <button type="button" class="btn btn-outline btn-block" data-close>OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
