@@ -8,6 +8,8 @@ const SHIPPING_FEE = 85;
 const PROMO_CODES = {
   SPECIAL10: 0.10,
 };
+// Private email delivery via FormSubmit (replace with your FormSubmit random hash after activation to hide email in source)
+const ORDER_FORM_ENDPOINT = 'https://formsubmit.co/ajax/wa1931732@gmail.com';
 
 const PRODUCTS = [
   {
@@ -217,6 +219,7 @@ const I18N = {
     footerShipping: 'الشحن والتوصيل',
     footerReturns: 'سياسة الاستبدال',
     footerFaq: 'الأسئلة الشائعة',
+    footerOrderNote: 'الطلبات عبر الموقع فقط',
     footerCity: 'القاهرة، مصر',
     footerHours: 'يومياً 10 ص – 10 م',
     footerRights: '© 2026 ᏕᎮᏋᏣᎥᏗᏞ — جميع الحقوق محفوظة',
@@ -245,9 +248,11 @@ const I18N = {
     payCod: 'الدفع عند الاستلام',
     payCard: 'بطاقة بنكية / محفظة إلكترونية',
     placeOrder: 'تأكيد الطلب الآن',
+    sendingOrder: 'جاري إرسال طلبك...',
+    orderSendError: 'تعذر إرسال الطلب حالياً. تأكد من الإنترنت وحاول مرة أخرى.',
     orderConfirmedTitle: 'تم استلام طلبك بنجاح!',
-    orderConfirmedMsg: 'سيتواصل معك فريقنا خلال وقت قصير لتأكيد تفاصيل الشحن.',
-    copyOrderBtn: 'نسخ ملخص الطلب للواتساب',
+    orderConfirmedMsg: 'تم إرسال طلبك إلى إدارة المتجر بنجاح. سنتواصل معك قريباً لتأكيد التوصيل.',
+    copyOrderBtn: 'نسخ ملخص الطلب',
     copiedToast: 'تم نسخ ملخص الطلب!',
     addedToast: (name) => `تمت إضافة «${name}» إلى السلة`,
     wishAdded: 'تمت الإضافة للمفضلة',
@@ -315,6 +320,7 @@ const I18N = {
     footerShipping: 'Shipping & Delivery',
     footerReturns: 'Returns Policy',
     footerFaq: 'FAQ',
+    footerOrderNote: 'Order directly online',
     footerCity: 'Cairo, Egypt',
     footerHours: 'Daily 10 AM – 10 PM',
     footerRights: '© 2026 ᏕᎮᏋᏣᎥᏗᏞ — All Rights Reserved',
@@ -343,9 +349,11 @@ const I18N = {
     payCod: 'Cash on Delivery',
     payCard: 'Card / Mobile Wallet',
     placeOrder: 'Confirm Order',
+    sendingOrder: 'Sending your order...',
+    orderSendError: 'Could not send your order right now. Please check your connection and try again.',
     orderConfirmedTitle: 'Order Confirmed!',
-    orderConfirmedMsg: 'Our team will reach out shortly to confirm your delivery schedule.',
-    copyOrderBtn: 'Copy Order Summary for WhatsApp',
+    orderConfirmedMsg: 'Your order has been sent to our team. We will contact you shortly to confirm delivery.',
+    copyOrderBtn: 'Copy Order Summary',
     copiedToast: 'Order summary copied!',
     addedToast: (name) => `Added “${name}” to your bag`,
     wishAdded: 'Saved to wishlist',
@@ -820,32 +828,75 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('checkout-btn').addEventListener('click', openCheckout);
 
-  document.getElementById('checkout-form').addEventListener('submit', (e) => {
+  document.getElementById('checkout-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const submitBtn = document.getElementById('checkout-submit-btn');
     const orderId = 'SP-' + Math.floor(1000 + Math.random() * 9000);
     const name = document.getElementById('checkout-name').value.trim();
     const phone = document.getElementById('checkout-phone').value.trim();
-    const city = document.getElementById('checkout-city').value;
+    const citySelect = document.getElementById('checkout-city');
+    const city = citySelect.options[citySelect.selectedIndex]?.text || citySelect.value;
     const address = document.getElementById('checkout-address').value.trim();
+    const paySelect = document.getElementById('checkout-payment');
+    const payment = paySelect.options[paySelect.selectedIndex]?.text || paySelect.value;
     const totals = getCartTotals();
 
     const lines = state.cart.map(item => {
       const p = PRODUCTS.find(x => x.id === item.productId);
       const v = p.variants.find(x => x.id === item.variantId) || p.variants[0];
-      return `- ${p.name[state.lang]} (${v[state.lang]}) × ${item.qty}`;
+      const unit = p.price + v.delta;
+      return `${p.name[state.lang]} (${v[state.lang]}) × ${item.qty} = ${formatPrice(unit * item.qty)}`;
     }).join('\n');
 
-    window.__lastOrderSummary = `ᏕᎮᏋᏣᎥᏗᏞ Order #${orderId}\n${name} | ${phone}\n${city} - ${address}\n\n${lines}\n\nTotal: ${formatPrice(totals.total)}`;
+    window.__lastOrderSummary = `ᏕᎮᏋᏣᎥᏗᏞ Order #${orderId}\n${name} | ${phone}\n${city} - ${address}\n${payment}\n\n${lines}\n\nTotal: ${formatPrice(totals.total)}`;
 
-    document.getElementById('order-id-badge').textContent = `#${orderId}`;
-    document.getElementById('checkout-form-wrap').style.display = 'none';
-    document.getElementById('checkout-success').style.display = 'block';
+    submitBtn.disabled = true;
+    submitBtn.textContent = t('sendingOrder');
 
-    state.cart = [];
-    state.promo = '';
-    persist();
-    updateBadges();
-    renderCart();
+    try {
+      const res = await fetch(ORDER_FORM_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `طلب جديد من متجر ᏕᎮᏋᏣᎥᏗᏞ #${orderId}`,
+          _template: 'table',
+          _captcha: 'false',
+          'Order ID': `#${orderId}`,
+          'Customer Name': name,
+          'Phone': phone,
+          'Governorate': city,
+          'Address': address,
+          'Payment Method': payment,
+          'Products': lines,
+          'Subtotal': formatPrice(totals.subtotal),
+          'Discount': totals.discount > 0 ? `- ${formatPrice(totals.discount)}` : '0',
+          'Shipping': totals.shipping === 0 ? t('free') : formatPrice(totals.shipping),
+          'Total': formatPrice(totals.total),
+          'Promo Code': state.promo || '—'
+        })
+      });
+
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+
+      document.getElementById('order-id-badge').textContent = `#${orderId}`;
+      document.getElementById('checkout-form-wrap').style.display = 'none';
+      document.getElementById('checkout-success').style.display = 'block';
+      document.getElementById('checkout-form').reset();
+
+      state.cart = [];
+      state.promo = '';
+      persist();
+      updateBadges();
+      renderCart();
+    } catch (err) {
+      showToast(t('orderSendError'));
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = t('placeOrder');
+    }
   });
 
   document.getElementById('copy-order-btn').addEventListener('click', () => {
@@ -855,10 +906,33 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(t('copiedToast'));
   });
 
-  document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+  document.getElementById('newsletter-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    e.target.reset();
-    showToast(t('newsSuccess'));
+    const emailInput = e.target.querySelector('input[type="email"]');
+    const subscriber = emailInput ? emailInput.value.trim() : '';
+    const btn = e.target.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    try {
+      await fetch(ORDER_FORM_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: 'مشترك جديد في نشرة ᏕᎮᏋᏣᎥᏗᏞ',
+          _template: 'table',
+          _captcha: 'false',
+          'Subscriber Email': subscriber
+        })
+      });
+      e.target.reset();
+      showToast(t('newsSuccess'));
+    } catch (err) {
+      showToast(t('orderSendError'));
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   });
 
   document.addEventListener('keydown', (e) => {

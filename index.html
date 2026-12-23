@@ -207,7 +207,7 @@
         <div class="footer-col">
           <h4 data-i18n="footerContactTitle">التواصل</h4>
           <ul>
-            <li>hello@special-store.com</li>
+            <li data-i18n="footerOrderNote">الطلبات عبر الموقع فقط</li>
             <li data-i18n="footerCity">القاهرة، مصر</li>
             <li data-i18n="footerHours">يومياً 10 ص – 10 م</li>
           </ul>
@@ -284,16 +284,16 @@
               </select>
             </div>
           </div>
-          <button type="submit" class="btn btn-primary btn-block" style="margin-top:20px" data-i18n="placeOrder">تأكيد الطلب الآن</button>
+          <button type="submit" id="checkout-submit-btn" class="btn btn-primary btn-block" style="margin-top:20px" data-i18n="placeOrder">تأكيد الطلب الآن</button>
         </form>
       </div>
       <div id="checkout-success" class="order-success" style="display:none">
         <div class="success-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
         <h2 style="font-size:1.35rem;margin-bottom:8px" data-i18n="orderConfirmedTitle">تم استلام طلبك بنجاح!</h2>
-        <p style="color:var(--ink-muted);font-size:0.92rem" data-i18n="orderConfirmedMsg">سيتواصل معك فريقنا خلال وقت قصير لتأكيد تفاصيل الشحن.</p>
+        <p style="color:var(--ink-muted);font-size:0.92rem" data-i18n="orderConfirmedMsg">تم إرسال طلبك إلى إدارة المتجر بنجاح. سنتواصل معك قريباً لتأكيد التوصيل.</p>
         <div class="order-id" id="order-id-badge">#SP-0000</div>
         <div style="margin-top:22px;display:flex;flex-direction:column;gap:10px">
-          <button type="button" class="btn btn-accent btn-block" id="copy-order-btn" data-i18n="copyOrderBtn">نسخ ملخص الطلب للواتساب</button>
+          <button type="button" class="btn btn-accent btn-block" id="copy-order-btn" data-i18n="copyOrderBtn">نسخ ملخص الطلب</button>
           <button type="button" class="btn btn-outline btn-block" data-close>OK</button>
         </div>
       </div>
