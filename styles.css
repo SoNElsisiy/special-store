@@ -1466,3 +1466,56 @@ html[dir="ltr"] .drawer {
     font-size: 1.3rem;
   }
 }
+
+/* WhatsApp Integration */
+.btn-wa {
+  background-color: #2E6B47;
+  color: #FAF7F2;
+}
+
+.btn-wa:hover {
+  background-color: #235538;
+  transform: translateY(-1px);
+}
+
+.wa-float {
+  position: fixed;
+  bottom: 22px;
+  inset-inline-end: 22px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background-color: #2E6B47;
+  color: #FAF7F2;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(35, 28, 23, 0.22);
+  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.wa-float:hover {
+  background-color: #235538;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(35, 28, 23, 0.28);
+}
+
+.wa-float svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .wa-float {
+    bottom: 16px;
+    inset-inline-end: 16px;
+    padding: 12px 14px;
+  }
+  .wa-float span {
+    display: none;
+  }
+}
+

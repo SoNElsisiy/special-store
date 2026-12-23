@@ -10,6 +10,8 @@ const PROMO_CODES = {
 };
 // Private email delivery via FormSubmit (replace with your FormSubmit random hash after activation to hide email in source)
 const ORDER_FORM_ENDPOINT = 'https://formsubmit.co/ajax/wa1931732@gmail.com';
+// WhatsApp number (international format without +)
+const WHATSAPP_NUMBER = '201551216077';
 
 const PRODUCTS = [
   {
@@ -220,6 +222,10 @@ const I18N = {
     footerReturns: 'سياسة الاستبدال',
     footerFaq: 'الأسئلة الشائعة',
     footerOrderNote: 'الطلبات عبر الموقع فقط',
+    footerWaLink: 'تواصل عبر واتساب',
+    waFloatLabel: 'واتساب',
+    waGreeting: 'مرحباً متجر ᏕᎮᏋᏣᎥᏗᏞ، أود الاستفسار عن المنتجات.',
+    sendWaOrderBtn: 'إرسال الطلب عبر واتساب',
     footerCity: 'القاهرة، مصر',
     footerHours: 'يومياً 10 ص – 10 م',
     footerRights: '© 2026 ᏕᎮᏋᏣᎥᏗᏞ — جميع الحقوق محفوظة',
@@ -321,6 +327,10 @@ const I18N = {
     footerReturns: 'Returns Policy',
     footerFaq: 'FAQ',
     footerOrderNote: 'Order directly online',
+    footerWaLink: 'Chat on WhatsApp',
+    waFloatLabel: 'WhatsApp',
+    waGreeting: 'Hello ᏕᎮᏋᏣᎥᏗᏞ Store, I would like to inquire about your products.',
+    sendWaOrderBtn: 'Send Order via WhatsApp',
     footerCity: 'Cairo, Egypt',
     footerHours: 'Daily 10 AM – 10 PM',
     footerRights: '© 2026 ᏕᎮᏋᏣᎥᏗᏞ — All Rights Reserved',
@@ -448,6 +458,12 @@ function applyTranslations() {
     citySelect.innerHTML = CITIES.map(c => `<option value="${c.en}">${c[state.lang]}</option>`).join('');
     if (current) citySelect.value = current;
   }
+
+  const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t('waGreeting'))}`;
+  const waFloat = document.getElementById('wa-float');
+  if (waFloat) waFloat.href = waHref;
+  const footerWa = document.getElementById('footer-wa-link');
+  if (footerWa) footerWa.href = waHref;
 
   renderProducts();
   renderCart();
@@ -881,6 +897,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!res.ok) throw new Error('HTTP ' + res.status);
 
+      const waOrderBtn = document.getElementById('wa-order-btn');
+      if (waOrderBtn) {
+        waOrderBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(window.__lastOrderSummary)}`;
+      }
       document.getElementById('order-id-badge').textContent = `#${orderId}`;
       document.getElementById('checkout-form-wrap').style.display = 'none';
       document.getElementById('checkout-success').style.display = 'block';
