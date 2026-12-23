@@ -1,13 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
-  <!-- Minimal botanical star seal emblem for ᏕᎮᏋᏣᎥᏗᏞ -->
-  <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="2.2"/>
-  <circle cx="50" cy="50" r="38" stroke="#8A6542" stroke-width="1" opacity="0.75"/>
-  <!-- Stylized S monogram -->
-  <path d="M58 34C58 29.5 53.6 26.5 47.5 26.5C41.2 26.5 36.8 29.8 36.8 34.4C36.8 40.5 44.5 42.2 50 44.2C56.2 46.4 63.2 48.8 63.2 56.2C63.2 62.6 57.5 67.2 49.5 67.2C41.8 67.2 36.2 63.2 35.8 57.2"
-        stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-  <!-- Four-point special star -->
-  <path d="M68 23L69.5 28.5L75 30L69.5 31.5L68 37L66.5 31.5L61 30L66.5 28.5L68 23Z" fill="#8A6542"/>
-  <!-- Delicate olive leaf bottom accent -->
-  <path d="M31 73C35 76 42 77 48 75.5" stroke="#8A6542" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M39 74C38 71.2 36 69.5 33.5 69.5C34.2 72 36.2 73.8 39 74Z" fill="#8A6542"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112" fill="none">
+  <!-- Arch & radiant star emblem (Design 2) for ᏕᎮᏋᏣᎥᏗᏞ -->
+  <path d="M18 98V48C18 30.3 32.3 16 50 16C67.7 16 82 30.3 82 48V98" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M24.5 98V48C24.5 33.9 35.9 22.5 50 22.5C64.1 22.5 75.5 33.9 75.5 48V98" stroke="#8A6542" stroke-width="1.2" opacity="0.72"/>
+  <line x1="11" y1="98" x2="89" y2="98" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="50" cy="7.5" r="2.8" fill="#8A6542"/>
+  <!-- Eight-point radiant star -->
+  <path d="M50 32L52.4 45.6L66 48L52.4 50.4L50 64L47.6 50.4L34 48L47.6 45.6L50 32Z" fill="#8A6542"/>
+  <path d="M50 37L51.1 46.2L59 39L51.8 46.9L61 48L51.8 49.1L59 57L51.1 49.8L50 59L48.9 49.8L41 57L48.2 49.1L39 48L48.2 46.9L41 39L48.9 46.2L50 37Z" fill="currentColor" opacity="0.85"/>
+  <!-- Graceful S -->
+  <text x="50" y="88" text-anchor="middle" fill="currentColor" font-family="Georgia, serif" font-size="27" font-weight="500">S</text>
 </svg>
